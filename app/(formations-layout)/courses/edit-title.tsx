@@ -7,7 +7,7 @@ import { start } from "repl";
 
 export const UpdateTitleForm = (props : {
     children: string,
-    setTitle:(newTitle : string) => void ,
+    onTitleChange?:(newTitle : string) => void ,
     className?: string
 })=> {
     const [isEditing, setIsEditing] = useState(false);
@@ -24,7 +24,7 @@ export const UpdateTitleForm = (props : {
         }
         setTitle(newTitle);
         startTransition(()=>{
-            props.setTitle(newTitle);
+            props.onTitleChange?.(newTitle);
         })
         setIsEditing(false);
     };

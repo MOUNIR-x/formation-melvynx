@@ -58,7 +58,7 @@ export default  async function Page(){
                 {reviews.map((review)=>(
                     <Card key={review.id} className="border-2">
                         <CardHeader >
-                            <SelectStar setNewStar={setReviewStar.bind(null, review.id)} star={review.star}  />
+                            <SelectStar onStarChange={setReviewStar.bind(null, review.id)} star={review.star}  />
                             <UpdateTitleForm
                                 className="text-lg font-bold" 
                                 setTitle={setReviewName.bind(null, review.id)}>

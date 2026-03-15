@@ -1,17 +1,24 @@
 'use client'
+ "use client";
+
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 
 type SelectStarProps = {
   star: number;
-  setNewStar : (star: number) => void;
+  onStarChange : (star: number) => Promise<void>;
 };
 
-export const SelectStar = ({ star, setNewStar }: SelectStarProps) => {
+export const SelectStar = ({ star, onStarChange }: SelectStarProps) => {
     const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+    const [isPending, startTransition] = useTransition();
   return (
-    <div className="flex items-center gap-1"
+    <div className={cn("flex items-center gap-1" , 
+      {"animate-pulse": isPending,
+
+      })
+    }
          onMouseLeave={() => {
             setHoverIndex(null);
           }}>
@@ -23,7 +30,9 @@ export const SelectStar = ({ star, setNewStar }: SelectStarProps) => {
           <button
           key={i}
           onClick={() => {
-            setNewStar(i + 1);
+            startTransition(()=>{
+                onStarChange?.(i + 1);
+            });
           }}
           onMouseEnter={()=>{
             setHoverIndex(i);
